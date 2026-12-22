@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yudi Lin - Homepage</title>
+<meta name="description" content="PhD student at Nanyang Technological University">
+<link rel="icon" href="images/favicon.ico">
+<style>
+:root{--ink:#17304a;--soft:#48627a;--paper:#fffaf0;--red:#c8332b;--line:#17304a24}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;color:var(--ink);background:#a9dcea;font:17px/1.6 "Avenir Next",Avenir,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+nav{position:fixed;z-index:5;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;background:var(--paper);border-radius:99px;box-shadow:0 4px 18px #17304a26;white-space:nowrap}
+nav a,nav button{font:inherit;font-size:15px;font-weight:600;color:inherit;text-decoration:none;border:0;background:none;padding:6px 14px;border-radius:99px;cursor:pointer}
+nav a:hover,nav button:hover{background:#17304a14;color:inherit}
+nav button{min-width:78px}
+main{width:min(1240px,100%);margin:auto;padding:0 clamp(18px,4vw,56px)}
+.col{max-width:620px}
+.hero{min-height:100vh;min-height:100svh;padding-top:15vh}
+h1{font-size:clamp(58px,9.5vw,124px);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
+h1 span{display:inline-block}
+.js h1 span{animation:drop .75s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes drop{from{transform:translateY(-90px) rotate(-14deg);opacity:0}}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:27em;margin:0;font-weight:500}
+section{padding-bottom:22vh}#education{min-height:calc(100vh - 88px)}
+h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;display:inline-block;padding:8px 18px;background:var(--red);color:#fff;border-radius:12px}
+.card{position:relative;background:var(--paper);border-radius:18px;padding:24px 26px;margin:0 0 18px;box-shadow:0 10px 30px #0d1b3326}
+.card p{margin:0}
+.card h3{font-size:20px;line-height:1.3;margin:0 0 10px;text-wrap:balance}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.authors{font-size:15px;color:var(--soft)}.authors b{color:var(--ink)}
+.about{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start}
+.about img{width:120px;height:120px;object-fit:cover;border-radius:16px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px!important;font-weight:600}
+.edu{display:grid;grid-template-columns:145px 1fr;gap:6px 18px;margin:0}
+.edu dt{color:var(--soft);font-variant-numeric:tabular-nums}.edu dd{margin:0 0 12px}.edu>:last-child{margin-bottom:0}
+.js .reveal{opacity:0;transform:translateX(-70px) rotate(-2deg);transition:opacity .6s,transform .8s cubic-bezier(.2,1.2,.4,1)}
+.js .reveal.in{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.js .reveal.live{transition-duration:.2s}
+@media(max-width:999px){.col{margin:auto}.hero{padding-top:104px}section{padding-bottom:45vh}}
+@media(max-width:520px){nav a,nav button{padding:6px 9px;font-size:14px}nav button{min-width:62px}.about,.edu{grid-template-columns:1fr}.edu dt{margin-bottom:-6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js h1 span{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <a href="#about">About</a><a href="#publications">Publications</a><a href="#education">Education</a>
+  <button id="toggle" type="button">Pause</button>
+</nav>
+<main>
+  <header class="hero">
+    <h1 aria-label="Yudi Lin" id="name">Yudi Lin</h1>
+    <p class="lead">Ph.D. student at Nanyang Technological University, Singapore</p>
+  </header>
+  <div class="col">
+    <section id="about">
+      <h2 class="reveal">About me</h2>
+      <div class="card about reveal">
+        <img src="images/yudi.png" alt="Yudi Lin">
+        <div>
+          <p>Yudi Lin is currently a Ph.D. student at <a href="https://www.ntu.edu.sg/computing">CCDS</a>, <a href="https://www.ntu.edu.sg/">Nanyang Technological University</a>, in the Algorithmic Robotics Group, supervised by <a href="https://yoonchangsung.com/">Asst. Prof. Yoonchang Sung</a>.</p>
+          <p class="links"><a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=jf2Z6QQAAAAJ">Google Scholar</a><a href="https://github.com/lydlydlydlydlyd">GitHub</a><a href="mailto:1419799722@qq.com">Email</a></p>
+        </div>
+      </div>
+    </section>
+    <section id="publications">
+      <h2 class="reveal">Publications</h2>
+      <article class="card reveal"><h3><a href="https://arxiv.org/pdf/2511.02303">Unlocking the Power of Multi-Agent LLM for Reasoning: From Lazy Agents to Deliberation</a></h3>
+        <p class="authors">Zhiwei Zhang, Xiaomin Li, <b>Yudi Lin</b>, Hui Liu, Ramraj Chandradevan, Linlin Wu, Minhua Lin, Fali Wang, Xianfeng Tang, Qi He, Suhang Wang</p></article>
+      <article class="card reveal"><h3><a href="https://arxiv.org/pdf/2510.16344">Manual2Skill++: Connector-Aware General Robotic Assembly from Instruction Manuals via Vision-Language Models</a></h3>
+        <p class="authors">Chenrui Tie, Shengxiang Sun, <b>Yudi Lin</b>, Yanbo Wang, Zhongrui Li, Zhouhan Zhong, Jinxuan Zhu, Yiman Pang, Haonan Chen, Junting Chen, Ruihai Wu, Lin Shao</p></article>
+      <article class="card reveal"><h3><a href="https://arxiv.org/pdf/2506.17561">VLA-OS: Structuring and Dissecting Planning Representations and Paradigms in Vision-Language-Action Models</a></h3>
+        <p class="authors">Chongkai Gao, Zixuan Liu, Zhenghao Chi, Junshan Huang, Xin Fei, Yiwen Hou, Yuxuan Zhang, <b>Yudi Lin</b>, Zhirui Fang, Zeyu Jiang, Lin Shao</p></article>
+    </section>
+    <section id="education">
+      <h2 class="reveal">Education</h2>
+      <div class="card reveal"><dl class="edu">
+        <dt>Current</dt><dd><b>Ph.D. student</b><br>Nanyang Technological University, Singapore</dd>
+        <dt>2022.08 – 2024.12</dt><dd><b>Master of Computer Science</b><br>University of Southern California, Los Angeles, USA</dd>
+        <dt>2018.09 – 2022.06</dt><dd><b>Bachelor of Electronic Information Engineering</b><br>Dalian University of Technology, Liaoning, China</dd>
+      </dl></div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+'use strict';
+document.documentElement.classList.add('js');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const cv = document.getElementById('scene'), c = cv.getContext('2d');
+const TAU = Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mod=(a,n)=>((a%n)+n)%n;
+let W=0,H=0,gy=0,S=1,px=0, dist=0,t=0,crank=.6, speed=190,boost=0, hop=0,vy=0, papers=[], paused=still.matches, last=0, scrollP=0, lastY=scrollY;
+
+/* ---------- colour: the sky goes from day to dusk to night as you scroll ---------- */
+const KEYS={ // day, dusk, night
+  top:['#7cc9e6','#6b5b95','#0c1738'], low:['#fdf1d3','#ffb27a','#34406f'],
+  sun:['#fff3b0','#ff6b4a','#f4f1de'], cloud:['#ffffff','#ffd3b8','#46527f'],
+  far:['#a3cfd6','#b0708a','#1d2a55'], near:['#79b3bd','#8a5478','#172248'],
+  sea:['#3fa7b8','#a85f7c','#14224d'], glint:['#b6ecec','#ffc79a','#6f83c2'],
+  leaf:['#2f8f6b','#4d5a5c','#12314a'], trunk:['#8a6a4f','#5e4050','#1a2440'],
+  kerb:['#f6e7c4','#e0a68c','#3d4670'], road:['#56697a','#54496a','#202a4c'], mark:['#fff6dc','#ffdcb5','#a7b0d6']};
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+for(const k in KEYS) KEYS[k]=KEYS[k].map(hex);
+let P={};
+function palette(p){const u=clamp((p-.12)/.8,0,1)*2,i=u<1?0:1,f=u-i;
+  for(const k in KEYS){const a=KEYS[k][i],b=KEYS[k][i+1];P[k]=`rgb(${a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join()})`}
+  P.night=clamp(u-1,0,1); P.u=u;}
+
+/* ---------- drawing helpers ---------- */
+const line=(col,w,...pts)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke()};
+const disc=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+const shape=(col,d)=>{c.fillStyle=col;c.fill(new Path2D(d))};
+function tiles(period,factor,fn){let x=-mod(dist*factor,period)-period;for(;x<W+period;x+=period){c.save();c.translate(x,0);fn();c.restore()}}
+
+function skyline(){ // local units: baseline y=0, up is negative
+  c.fillStyle=P.far;
+  [[0,60,90],[70,44,140],[122,56,105],[610,50,125],[668,40,175],[716,62,110],[1010,54,150],[1072,46,95],[1126,60,130]].forEach(b=>c.fillRect(b[0],-b[2],b[1],b[2]));
+  // Singapore Flyer
+  c.strokeStyle=P.far;c.lineWidth=5;c.beginPath();c.arc(880,-104,82,0,TAU);c.stroke();c.lineWidth=1.5;
+  for(let i=0;i<14;i++){const a=i/14*TAU+t*.05,x=880+82*Math.cos(a),y=-104+82*Math.sin(a);c.beginPath();c.moveTo(880,-104);c.lineTo(x,y);c.stroke();disc(x,y,5,P.far)}
+  line(P.far,6,[845,0],[880,-104],[915,0]);
+  // Marina Bay Sands
+  c.fillStyle=P.near;
+  for(let i=0;i<3;i++){const x=250+i*92;c.beginPath();c.moveTo(x-6,0);c.quadraticCurveTo(x+10,-90,x+12,-165);c.lineTo(x+46,-165);c.quadraticCurveTo(x+48,-80,x+58,0);c.fill()}
+  c.beginPath();c.moveTo(236,-176);c.quadraticCurveTo(370,-190,534,-184);c.quadraticCurveTo(505,-164,470,-163);c.lineTo(256,-163);c.quadraticCurveTo(240,-166,236,-176);c.fill();
+  if(P.night>0){c.globalAlpha=P.night*.8;c.fillStyle='#ffd98a';
+    for(let i=0;i<3;i++)for(let r=0;r<9;r++)for(let k=0;k<3;k++)if((i*7+r*5+k*3)%4)c.fillRect(268+i*92+k*10,-152+r*16,4,6);
+    c.globalAlpha=1}
+}
+function supertree(x,h){
+  c.strokeStyle=P.near;c.lineCap='round';
+  for(let i=-4;i<=4;i++){c.lineWidth=3;c.beginPath();c.moveTo(x+i*2,0);c.quadraticCurveTo(x+i*1.5,-h*.75,x+i*h*.11,-h);c.stroke()}
+  c.lineWidth=4;c.beginPath();c.ellipse(x,-h,h*.45,h*.05,0,0,TAU);c.stroke();
+}
+function palm(x,h,ph){
+  const sway=Math.sin(t*1.1+ph)*5;
+  c.strokeStyle=P.trunk;c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x,0);c.quadraticCurveTo(x+4,-h*.6,x+22+sway,-h);c.stroke();
+  c.fillStyle=P.leaf;
+  for(const a of [-2.9,-2.35,-1.75,-1.2,-.65,-.05]){c.save();c.translate(x+22+sway,-h);c.rotate(a+Math.sin(t*1.6+a+ph)*.05);
+    c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(38,-22,84,14);c.quadraticCurveTo(38,-2,0,0);c.fill();c.restore()}
+}
+function cloud(x,y,k){c.fillStyle=P.cloud;for(const e of [[0,0,62,17],[-20,-13,27,21],[17,-18,31,26]]){c.beginPath();c.ellipse(x+e[0]*k,y+e[1]*k,e[2]*k,e[3]*k,0,0,TAU);c.fill()}}
+
+function world(){
+  const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,P.top);g.addColorStop(1,P.low);c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(P.night>0)for(let i=0;i<90;i++){c.globalAlpha=P.night*(.45+.4*Math.sin(t*2+i));disc(mod(i*197.3,W),mod(i*83.7,gy*.6),i%7?1.1:2,'#fff')}
+  c.globalAlpha=1;
+  const setting=P.u<1?P.u:0, y0=W>=1000?.2:.36,sy=P.u<1?H*(y0+(.62-y0)*setting):H*(.62-.44*P.night);
+  c.globalAlpha=.22;disc(W*.86,sy,74*S+16,P.sun);c.globalAlpha=1;disc(W*.86,sy,48*S+10,P.sun);
+  tiles(1300,.05,()=>{const o=W>=1000?0:H*.24;cloud(160,H*.09+o,.8);cloud(620,H*.44+o*.3,.6);cloud(980,H*.07+o,1)});
+  const sea=gy-74*S-22, k=clamp(H/900,.55,1.15);
+  tiles(1230*k,.12,()=>{c.translate(0,sea+1);c.scale(k,k);skyline()});
+  tiles(1500*k,.2,()=>{c.translate(0,sea+2);c.scale(k,k);supertree(560,150);supertree(650,110);supertree(1240,135)});
+  c.fillStyle=P.sea;c.fillRect(0,sea,W,H-sea);
+  c.globalAlpha=.6;for(let r=0;r<4;r++)tiles(260,.25+r*.07,()=>{c.fillStyle=P.glint;const y=sea+10+r*15*S;c.fillRect(30+r*47,y,46+8*Math.sin(t*2+r),2);c.fillRect(170-r*22,y+5,24,2)});c.globalAlpha=1;
+  const bank=gy-20*S;
+  tiles(760*S,.62,()=>{c.translate(0,bank+4);c.scale(S,S);palm(120,250,0);palm(520,205,2)});
+  c.fillStyle=P.kerb;c.fillRect(0,bank,W,H-bank);
+  c.fillStyle=P.road;c.fillRect(0,gy-9*S,W,H);
+  tiles(170*S,1,()=>{c.fillStyle=P.mark;c.fillRect(0,gy+(H-gy)*.45,84*S,6*S)});
+}
+
+/* ---------- the pelican and its bicycle. Ground is y=0 ---------- */
+const REAR=[-92,-60],FRONT=[100,-60],BB=[-6,-58],R=60;
+function wheel(p,a){
+  c.strokeStyle='#22313f';c.lineWidth=7;c.beginPath();c.arc(p[0],p[1],R-3.5,0,TAU);c.stroke();
+  c.strokeStyle='#e9edf0';c.lineWidth=2.5;c.beginPath();c.arc(p[0],p[1],R-9,0,TAU);c.stroke();
+  c.lineWidth=1.3;for(let i=0;i<14;i++){const b=a+i/14*TAU;c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+(R-9)*Math.cos(b),p[1]+(R-9)*Math.sin(b));c.stroke()}
+  disc(p[0]+34*Math.cos(a+.22),p[1]+34*Math.sin(a+.22),4,'#ffb02e');disc(p[0],p[1],5,'#22313f');
+}
+function leg(hip,a,back){
+  const f=[BB[0]+23*Math.cos(a),BB[1]+23*Math.sin(a)], ank=[f[0]-6,f[1]-9], l1=66,l2=68;
+  const dx=ank[0]-hip[0],dy=ank[1]-hip[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5);
+  const b=Math.atan2(dy,dx)-Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1)); // knee points forward
+  const knee=[hip[0]+l1*Math.cos(b),hip[1]+l1*Math.sin(b)], col=back?'#c96a1d':'#f08a24';
+  line(back?'#59697a':'#7b8b9a',6,BB,f);
+  c.lineCap=c.lineJoin='round';line(col,10,hip,knee,ank);
+  line(back?'#cfd6da':'#fff',19,hip,[hip[0]+(knee[0]-hip[0])*.42,hip[1]+(knee[1]-hip[1])*.42]);
+  c.save();c.translate(ank[0],ank[1]);c.rotate(.12*Math.sin(a));shape(col,'M-6 -3 L4 -5 L31 7 Q26 12 20 9 Q14 13 8 9 Q0 12 -6 8Z');c.restore();
+  line('#22313f',5,[f[0]-10,f[1]+3],[f[0]+11,f[1]+3]);
+}
+function pelican(){
+  const roll=dist/(R*S), bob=Math.sin(crank*2)*2.2, hip=[-26,-170+bob*.4];
+  c.save();c.translate(px,gy);c.scale(S,S);
+  c.globalAlpha=.2*clamp(1-hop/200,.3,1);c.fillStyle='#0a1430';c.beginPath();c.ellipse(4,4,150,9,0,0,TAU);c.fill();c.globalAlpha=1;
+  c.translate(0,-hop);if(hop>0){c.translate(REAR[0],REAR[1]);c.rotate(-clamp(vy,-300,300)/300*.16);c.translate(-REAR[0],-REAR[1])}
+  if(P.night>0){const g=c.createLinearGradient(95,0,430,0);g.addColorStop(0,`rgba(255,240,170,${.6*P.night})`);g.addColorStop(1,'rgba(255,240,170,0)');c.fillStyle=g;c.beginPath();c.moveTo(92,-150);c.lineTo(430,-90);c.lineTo(430,8);c.lineTo(240,8);c.fill()}
+  c.lineCap=c.lineJoin='round';
+  leg([hip[0]+6,hip[1]],crank+Math.PI,true);
+  wheel(REAR,roll);wheel(FRONT,roll);
+  // chain, frame
+  line('#22313f',2,[REAR[0],REAR[1]-7],[BB[0],BB[1]-14]);line('#22313f',2,[REAR[0],REAR[1]+7],[BB[0],BB[1]+14]);
+  const seat=[-36,-146],ht=[62,-152],hb=[69,-128],red='#d6382f';
+  line(red,8,REAR,BB,seat,REAR);line(red,9,seat,ht);line(red,9,BB,hb);line(red,9,ht,hb,[80,-98],FRONT);
+  c.strokeStyle='#22313f';c.lineWidth=5;c.beginPath();c.arc(BB[0],BB[1],14,0,TAU);c.stroke();
+  line('#7b8b9a',6,seat,[-39,-160]);shape('#22313f','M-68 -168 Q-40 -174 -8 -163 Q-22 -155 -40 -156 Q-66 -152 -68 -168Z');
+  line('#7b8b9a',6,ht,[58,-176]);
+  // basket with papers
+  c.save();c.rotate(.02);shape('#fff','M88 -196 L112 -201 L116 -160 L92 -160Z M108 -192 L130 -190 L126 -160 L104 -160Z');
+  shape('#b98146','M80 -178 L140 -178 L131 -138 L88 -138Z');for(let i=0;i<4;i++)line('#8f5f2d',2,[92+i*12,-176],[95+i*10,-140]);line('#8f5f2d',2,[84,-160],[136,-160]);c.restore();
+  line('#7b8b9a',4,[64,-146],[84,-146]);disc(84,-146,6,P.night>0?'#fff2a8':'#dfe6ea');
+  // body
+  c.save();c.translate(0,bob);
+  shape('#dfe5e8','M-78 -212 Q-112 -214 -128 -196 Q-112 -198 -108 -192 Q-122 -188 -126 -178 Q-96 -182 -70 -184Z');
+  // scarf tail
+  const w=i=>Math.sin(t*9-i*1.1)*(3+i*2.4)*(1+boost/500);
+  c.fillStyle='#2456a6';c.beginPath();c.moveTo(24,-262);for(let i=1;i<=6;i++)c.lineTo(24-i*16,-264+w(i));for(let i=6;i>=1;i--)c.lineTo(24-i*16,-249+w(i));c.lineTo(24,-246);c.fill();
+  shape('#ffffff','M-92 -200 C-80 -248 -20 -256 14 -248 C18 -272 14 -296 30 -318 C44 -336 76 -332 78 -308 C78 -292 58 -290 54 -274 C50 -256 60 -238 50 -212 C38 -176 -8 -160 -42 -166 C-70 -170 -88 -182 -92 -200Z');
+  shape('#e8edef','M-88 -192 C-60 -176 -10 -178 44 -204 C32 -176 -8 -160 -42 -166 C-66 -170 -82 -180 -88 -192Z');
+  shape('#2f6cc4','M12 -266 Q34 -254 55 -267 L56 -250 Q34 -238 13 -248Z');
+  // beak: pouch below, bill above
+  const gulp=3*Math.sin(t*5)+boost/90;
+  shape('#ffc247',`M66 -304 C84 ${-256+gulp} 128 ${-252+gulp} 184 -285 L72 -311Z`);
+  c.strokeStyle='#e59a26';c.lineWidth=1.8;c.beginPath();c.moveTo(82,-290);c.quadraticCurveTo(106,-268+gulp,142,-277);c.stroke();
+  shape('#f08a24','M70 -322 C104 -318 150 -302 190 -289 Q194 -279 184 -281 C146 -290 104 -298 68 -302Z');
+  // face
+  shape('#ffd98a','M54 -318 Q68 -327 76 -315 Q76 -303 64 -303 Q54 -306 54 -318Z');
+  if(t%4.2<.13)line('#17304a',3,[60,-313],[69,-313]);else{disc(65,-313,5,'#17304a');disc(66.6,-315,1.7,'#fff')}
+  // mortarboard
+  shape('#17304a','M29 -326 Q50 -346 76 -328 L77 -340 L34 -342Z');shape(P.night>.3?'#41658c':'#223f5e','M8 -342 L54 -360 L100 -342 L54 -329Z');
+  const tx=-9*Math.sin(t*7)-14;c.strokeStyle='#ffb02e';c.lineWidth=2.5;c.beginPath();c.moveTo(54,-345);c.lineTo(16,-341);c.quadraticCurveTo(12,-330,12+tx*.6,-318);c.stroke();line('#ffb02e',6,[12+tx*.6,-318],[10+tx,-308]);
+  // wing holding the handlebar
+  shape('#2d3c4b','M-58 -214 C-66 -200 -62 -190 -50 -188 C-46 -180 -34 -178 -26 -184 L0 -214Z');
+  shape('#f4f7f8',`M-54 -224 C-30 -246 14 -244 28 -224 C38 -208 50 -198 66 ${-184-bob} C68 ${-174-bob} 56 ${-172-bob} 48 ${-177-bob} C26 -184 14 -190 0 -192 C-20 -180 -48 -190 -54 -224Z`);
+  c.strokeStyle='#c9d3d8';c.lineWidth=2;for(const o of [0,14,28]){c.beginPath();c.moveTo(-38+o,-214);c.quadraticCurveTo(-30+o,-200,-16+o,-198);c.stroke()}
+  c.restore();
+  c.lineCap='round';line('#22313f',7,[58,-176],[50,-181],[70,-181]);
+  leg(hip,crank,false);
+  c.restore();
+}
+function drawPapers(){for(const p of papers){c.save();c.translate(p.x,p.y);c.rotate(p.r);c.scale(1,Math.cos(p.r*2.3));c.globalAlpha=clamp(p.life,0,1);c.fillStyle='#fff';c.fillRect(-11,-15,22,30);c.fillStyle='#8fa3b3';for(let i=0;i<4;i++)c.fillRect(-7,-9+i*6,i==3?8:14,2);c.restore()}}
+
+function draw(){palette(scrollP);world();pelican();drawPapers()}
+function step(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!paused){
+    t+=dt;boost*=Math.exp(-dt*1.8);const v=(speed+boost)*S;dist+=v*dt;crank=mod(crank+v*dt/(R*S*1.0),TAU);
+    if(hop>0||vy>0){vy-=900*dt;hop+=vy*dt;if(hop<=0){hop=0;vy=0}}
+    papers=papers.filter(p=>(p.life-=dt*.45)>0);for(const p of papers){p.vy+=130*dt;p.x+=(p.vx-v*.5)*dt;p.y+=p.vy*dt;p.r+=p.vr*dt}
+    draw();requestAnimationFrame(step)}
+}
+function start(){last=performance.now();requestAnimationFrame(step)}
+function resize(){
+  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  const wide=W>=1000;S=wide?clamp(Math.min(W/1150,H/680),.75,1.45):clamp(Math.min(W/400,H/780),.6,1.25);
+  gy=H*(wide?.88:.9);px=wide?W*.74:W*.48;draw();
+}
+function onScroll(){const m=document.documentElement.scrollHeight-H;scrollP=m>0?scrollY/m:0;boost=Math.min(700,boost+Math.abs(scrollY-lastY)*.9);lastY=scrollY;if(paused)draw()}
+
+const near=e=>Math.abs(e.clientX-px)<150*S&&e.clientY<gy&&e.clientY>gy-360*S&&!e.target.closest('a,button,.card');
+addEventListener('click',e=>{if(!near(e)||paused||hop>0)return;vy=430;hop=.1;boost+=250;
+  for(let i=0;i<9;i++)papers.push({x:px+110*S,y:gy-185*S,vx:Math.random()*380+20,vy:-300-Math.random()*220,r:Math.random()*6,vr:Math.random()*6-3,life:1.6})});
+addEventListener('pointermove',e=>{document.body.style.cursor=!paused&&near(e)?'pointer':''});
+const btn=document.getElementById('toggle');const label=()=>btn.textContent=paused?'Play':'Pause';
+btn.onclick=()=>{paused=!paused;label();if(!paused)start()};label();
+addEventListener('resize',()=>{resize();onScroll()});addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- page motion ---------- */
+const name=document.getElementById('name');name.innerHTML=[...name.textContent].map((ch,i)=>ch===' '?' ':`<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.add('live'),850)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(matchMedia('(hover:hover)').matches&&!still.matches)document.querySelectorAll('.card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');el.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
+  el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
+resize();onScroll();boost=0;if(!paused)start();
+})();
+</script>
+</body>
+</html>
