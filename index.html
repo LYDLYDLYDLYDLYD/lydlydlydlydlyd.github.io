@@ -110,7 +110,10 @@ const KEYS={ // day, dusk, night
   top:['#7cc9e6','#6b5b95','#0c1738'], low:['#fdf1d3','#ffb27a','#34406f'],
   sun:['#fff3b0','#ff6b4a','#f4f1de'], cloud:['#ffffff','#ffd3b8','#46527f'],
   far:['#a3cfd6','#b0708a','#1d2a55'], near:['#79b3bd','#8a5478','#172248'],
-  sea:['#3fa7b8','#a85f7c','#14224d'], glint:['#b6ecec','#ffc79a','#6f83c2'],
+  sea:['#4fb0bd','#b56f86','#1b2c60'], glint:['#c4f0ee','#ffc79a','#6f83c2'],
+  hill:['#9fcdb4','#a9748a','#1b2b52'], hill2:['#7dba9b','#8d5f78','#17254a'], lawn:['#8cc56a','#8f7a5e','#1c3a4a'], lawn2:['#74b15a','#7a6a56','#17313f'],
+  hive:['#dcc3a1','#c98f78','#3b4270'], hive2:['#c4a67f','#a87468','#2e355f'], gap:['#4d6b70','#5b4458','#141d3d'], glass:['#8fcbd6','#d99a86','#2c4674'],
+  grass:['#5fae57','#6f7550','#1f4a4c'], stone:['#f3efe3','#e8bfa6','#6a76a3'], tile:['#2f8a74','#4f665f','#1c4450'],
   leaf:['#2f8f6b','#4d5a5c','#12314a'], trunk:['#8a6a4f','#5e4050','#1a2440'],
   kerb:['#f6e7c4','#e0a68c','#3d4670'], road:['#56697a','#54496a','#202a4c'], mark:['#fff6dc','#ffdcb5','#a7b0d6']};
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
@@ -146,6 +149,49 @@ function supertree(x,h){
   for(let i=-4;i<=4;i++){c.lineWidth=3;c.beginPath();c.moveTo(x+i*2,0);c.quadraticCurveTo(x+i*1.5,-h*.75,x+i*h*.11,-h);c.stroke()}
   c.lineWidth=4;c.beginPath();c.ellipse(x,-h,h*.45,h*.05,0,0,TAU);c.stroke();
 }
+function hills(){ // wooded ridge behind the campus, period 1100
+  c.fillStyle=P.hill;c.beginPath();c.moveTo(0,0);c.lineTo(0,-70);c.bezierCurveTo(160,-150,330,-150,520,-84);c.bezierCurveTo(700,-30,860,-150,1100,-70);c.lineTo(1101,0);c.fill();
+}
+function treeline(){ // period 420
+  c.fillStyle=P.hill2;c.fillRect(0,-26,421,26);
+  for(const e of [[20,34],[72,46],[130,38],[186,52],[250,36],[306,48],[364,40],[404,30]]){c.beginPath();c.arc(e[0],-e[1]*.6,e[1]*.62,0,TAU);c.fill()}
+}
+function hiveTower(x,k,tiers){ // The Hive: stacked rounded rooms, wider towards the top
+  for(let i=0;i<tiers;i++){
+    const w=(66+i*7)*k,h=21*k,y=-(i*26+24)*k,o=(i%2?3:-3)*k;
+    c.fillStyle=P.gap;c.fillRect(x-w*.42,y+h-1,w*.84,7*k);
+    if(P.night>0){c.globalAlpha=P.night*.85;c.fillStyle='#ffd98a';for(let j=0;j<4;j++)if((i+j*3)%4)c.fillRect(x-w*.34+j*w*.18,y+h,w*.1,5*k);c.globalAlpha=1}
+    c.fillStyle=P.hive;c.beginPath();c.roundRect(x-w/2+o,y,w,h,[9*k,9*k,12*k,12*k]);c.fill();
+    c.fillStyle=P.hive2;for(let j=1;j<4;j++)c.fillRect(x-w/2+o+5*k,y+j*h/4,w-10*k,1.4*k);
+  }
+  const t0=-(tiers*26-2)*k-3*k;c.fillStyle=P.grass;for(let j=-3;j<=3;j++){c.beginPath();c.arc(x+j*13*k,t0+3*k,(7+(j&1)*3)*k,Math.PI,TAU);c.fill()}
+}
+function hive(){hiveTower(60,.92,7);hiveTower(310,.92,7);hiveTower(236,1,6);hiveTower(134,1.05,7)}
+function adm(){ // School of Art, Design and Media: turf roofs that sweep up from the lawn
+  const glass=(d,x0,x1)=>{const p=new Path2D(d);c.fillStyle=P.glass;c.fill(p);
+    if(P.night>0){c.globalAlpha=P.night*.55;c.fillStyle='#ffd98a';c.fill(p);c.globalAlpha=1}
+    c.save();c.clip(p);c.fillStyle=P.stone;for(let x=x0;x<x1;x+=17)c.fillRect(x,-140,2,140);c.fillRect(x0,-34,x1-x0,2.5);c.fillRect(x0,-68,x1-x0,2.5);c.restore()};
+  shape(P.grass,'M0 0 C90 -66 200 -140 352 -132 L352 0Z');glass('M78 0 C150 -54 230 -108 352 -112 L352 0Z',80,352);
+  shape(P.stone,'M0 0 C90 -66 200 -140 352 -132 L352 -127 C200 -135 96 -62 10 0Z');
+  shape(P.lawn2,'M470 0 C390 -50 280 -98 150 -86 L150 0Z');glass('M398 0 C340 -38 260 -70 150 -67 L150 0Z',152,400);
+  shape(P.stone,'M470 0 C390 -50 280 -98 150 -86 L150 -81 C280 -93 384 -46 460 0Z');
+}
+function sign(){ // campus name wall, 300 wide
+  c.fillStyle=P.lawn2;for(let i=0;i<=17;i++){c.beginPath();c.arc(-12+i*19,-4,13+(i%3)*2,Math.PI,TAU);c.fill()}
+  const wall=new Path2D('M0 0 L0 -84 Q150 -98 300 -84 L300 0Z');c.fillStyle=P.stone;c.fill(wall);
+  if(P.night>0){c.globalAlpha=P.night*.8;c.fillStyle='#fff0c9';c.fill(wall);c.globalAlpha=1}
+  c.fillStyle='#c8332b';c.fillRect(0,-9,300,9);
+  c.fillStyle='#17304a';c.textAlign='left';c.textBaseline='alphabetic';
+  c.font='800 50px "Avenir Next","Segoe UI",sans-serif';c.fillText('NTU',16,-31,108);c.fillRect(134,-76,2.5,54);
+  c.font='700 16px "Avenir Next","Segoe UI",sans-serif';['NANYANG','TECHNOLOGICAL','UNIVERSITY'].forEach((w,i)=>c.fillText(w,147,-62+i*18,142));
+  c.fillStyle=P.grass;for(const x of [-8,8,292,308]){c.beginPath();c.arc(x,0,14,Math.PI,TAU);c.fill()}
+}
+function rainTree(x,h,ph){
+  const sway=Math.sin(t*.9+ph)*3;c.strokeStyle=P.trunk;c.lineCap='round';
+  c.lineWidth=13;c.beginPath();c.moveTo(x,0);c.quadraticCurveTo(x-3,-h*.3,x,-h*.52);c.stroke();
+  c.lineWidth=7;for(const d of [-74,-30,28,76]){c.beginPath();c.moveTo(x,-h*.48);c.quadraticCurveTo(x+d*.35,-h*.7,x+d+sway,-h*.84);c.stroke()}
+  c.fillStyle=P.leaf;for(const e of [[-92,-.84,46,20],[-46,-.93,56,27],[8,-1,62,30],[62,-.92,54,26],[104,-.83,42,18]]){c.beginPath();c.ellipse(x+e[0]+sway,h*e[1],e[2],e[3],0,0,TAU);c.fill()}
+}
 function palm(x,h,ph){
   const sway=Math.sin(t*1.1+ph)*5;
   c.strokeStyle=P.trunk;c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x,0);c.quadraticCurveTo(x+4,-h*.6,x+22+sway,-h);c.stroke();
@@ -163,12 +209,18 @@ function world(){
   c.globalAlpha=.22;disc(W*.86,sy,74*S+16,P.sun);c.globalAlpha=1;disc(W*.86,sy,48*S+10,P.sun);
   tiles(1300,.05,()=>{const o=W>=1000?0:H*.24;cloud(160,H*.09+o,.8);cloud(620,H*.44+o*.3,.6);cloud(980,H*.07+o,1)});
   const sea=gy-74*S-22, k=clamp(H/900,.55,1.15);
-  tiles(1230*k,.12,()=>{c.translate(0,sea+1);c.scale(k,k);skyline()});
-  tiles(1500*k,.2,()=>{c.translate(0,sea+2);c.scale(k,k);supertree(560,150);supertree(650,110);supertree(1240,135)});
-  c.fillStyle=P.sea;c.fillRect(0,sea,W,H-sea);
-  c.globalAlpha=.6;for(let r=0;r<4;r++)tiles(260,.25+r*.07,()=>{c.fillStyle=P.glint;const y=sea+10+r*15*S;c.fillRect(30+r*47,y,46+8*Math.sin(t*2+r),2);c.fillRect(170-r*22,y+5,24,2)});c.globalAlpha=1;
+  const q=W>=1000?0:-430; // on phones, start with Marina Bay Sands in view
+  const far=k*1.25;tiles(1230*far,.04,()=>{c.translate(165+q,sea+1);c.scale(far,far);skyline();supertree(600,128);supertree(652,96);supertree(1010,118)});
+  tiles(1100*k,.06,()=>{c.translate(0,sea+1);c.scale(k,k*.55);hills()});
+  tiles(420*k,.09,()=>{c.translate(0,sea+1);c.scale(k,k*.8);treeline()});
+  tiles(1620*k,.14,()=>{c.translate(q,sea+2);c.scale(k,k);c.save();c.translate(50,0);hive();c.restore();c.translate(850,0);adm()});
+  c.fillStyle=P.lawn;c.fillRect(0,sea,W,H-sea);
+  tiles(1500*S,.25,()=>{c.translate(-490*S+q*.4,sea+34*S);c.scale(S,S); // Nantah Lake
+    c.fillStyle=P.lawn2;c.beginPath();c.ellipse(1010,4,345,27,0,0,TAU);c.fill();c.fillStyle=P.sea;c.beginPath();c.ellipse(1010,4,330,21,0,0,TAU);c.fill();
+    c.fillStyle=P.glint;c.globalAlpha=.7;for(let i=0;i<9;i++)c.fillRect(760+i*54+6*Math.sin(t*1.6+i),-8+(i*7)%21,30,2);c.globalAlpha=1});
   const bank=gy-20*S;
-  tiles(760*S,.62,()=>{c.translate(0,bank+4);c.scale(S,S);palm(120,250,0);palm(520,205,2)});
+  tiles(980*S,.62,()=>{c.translate(0,bank+4);c.scale(S,S);rainTree(150,235,0);palm(560,205,2)});
+  tiles(1960*S,.62,()=>{c.translate(345*S,bank+3);c.scale(S,S);sign()});
   c.fillStyle=P.kerb;c.fillRect(0,bank,W,H-bank);
   c.fillStyle=P.road;c.fillRect(0,gy-9*S,W,H);
   tiles(170*S,1,()=>{c.fillStyle=P.mark;c.fillRect(0,gy+(H-gy)*.45,84*S,6*S)});
