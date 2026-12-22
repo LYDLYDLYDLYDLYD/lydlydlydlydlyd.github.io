@@ -58,7 +58,8 @@ h2+.year{margin-top:4px}
 #tip.show{opacity:1;transform:none}
 .hero h1,.hero .lead{transition:color .8s}.space .hero h1,.space .hero .lead{color:var(--paper)}
 @media(hover:none){.hero{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}
-@media(max-width:999px){.col{margin:auto}.hero{padding-top:104px}.hint{left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap}section{padding-bottom:45vh}}
+@media(hover:none) and (pointer:coarse){.hero{min-height:calc(100*var(--vh,1vh));padding-top:calc(15*var(--vh,1vh))}section{padding-bottom:calc(22*var(--vh,1vh))}#education{min-height:calc(100*var(--vh,1vh) - 88px)}}
+@media(max-width:999px){.col{margin:auto}.hero{padding-top:104px}.hint{left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap}section{padding-bottom:calc(45*var(--vh,1vh))}}
 @media(max-width:520px){nav a,nav button{padding:6px 9px;font-size:14px}nav button{min-width:62px}.about,.edu{grid-template-columns:1fr}.edu dt{margin-bottom:-6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js h1 span,.hint svg{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -128,7 +129,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const cv = document.getElementById('scene'), mainCtx = cv.getContext('2d'), off = document.createElement('canvas'), offCtx = off.getContext('2d'), M = 170;
 let c = mainCtx;
 const TAU = Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mod=(a,n)=>((a%n)+n)%n;
-let W=0,H=0,gy=0,S=1,px=0, dist=0,t=0,crank=.6, speed=190,boost=0, hop=0,vy=0, papers=[], paused=still.matches, held=false, holdT=0, wasHeld=false, heldFor=0;
+let W=0,H=0,CH=0,gy=0,S=1,px=0, dist=0,t=0,crank=.6, speed=190,boost=0, hop=0,vy=0, papers=[], paused=still.matches, held=false, holdT=0, wasHeld=false, heldFor=0;
 let alt=0, space=0, camY=0, lift=0, fx=0, flap=0, chute=0, said=0, trip=0, warp=0, spin=0, trav=0, galaxy=null, web=null, page=0, finT=-1, streak=0; // flight: alt 0 = road, 1 = orbit
 const TOP=12000; // sprint top speed, cruising is 190
 let  last=0, scrollP=0, lastY=scrollY;
@@ -287,8 +288,8 @@ function hole(){
   c.restore();
 }
 function latent(){ // an embedding plot you can ride through
-  const l=ramp(trip,25,25.8);if(!l)return;const wide=W>=1000;c.save();c.globalAlpha=l;c.fillStyle='#0a2430';c.fillRect(0,0,W,H);
-  c.strokeStyle='rgba(150,215,225,.13)';c.lineWidth=1;const g=62*S,dx=mod(t*26,g);for(let x=-dx;x<W;x+=g){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=H*.02;y<H;y+=g){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  const l=ramp(trip,25,25.8);if(!l)return;const wide=W>=1000;c.save();c.globalAlpha=l;c.fillStyle='#0a2430';c.fillRect(0,0,W,CH);
+  c.strokeStyle='rgba(150,215,225,.13)';c.lineWidth=1;const g=62*S,dx=mod(t*26,g);for(let x=-dx;x<W;x+=g){c.beginPath();c.moveTo(x,0);c.lineTo(x,CH);c.stroke()}for(let y=H*.02;y<CH;y+=g){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
   const G=wide?[['pelicans',.16,.6,'#ffb347'],['bicycles',.4,.79,'#ff6b5e'],['robots',.46,.5,'#7fd4ff'],['deadlines',.93,.42,'#ff9ed2']]:[['pelicans',.2,.4,'#ffb347'],['bicycles',.3,.87,'#ff6b5e'],['robots',.82,.36,'#7fd4ff'],['deadlines',.8,.86,'#ff9ed2']];
   c.font='600 15px "Avenir Next","Segoe UI",sans-serif';c.textAlign='center';c.textBaseline='middle';const k=wide?S:.62;
   G.forEach(([n,x,y,col],i)=>{const X=W*x+Math.sin(t*.5+i)*9,Y=H*y+Math.cos(t*.6+i*2)*9;
@@ -298,14 +299,14 @@ function latent(){ // an embedding plot you can ride through
 }
 function beyond(){
   const w=ramp(trip,16.8,18.8)*(1-ramp(trip,23.4,24.6));
-  if(w){web=web||makeWeb();const k=Math.max(W/1400,H/1000)*(1.12+1.5*(1-ramp(trip,16.8,19.5)));c.save();c.globalAlpha=w;c.translate(W/2,H/2);c.rotate(t*.008);c.scale(k,k);c.drawImage(web,-700,-500);c.restore()}
+  if(w){web=web||makeWeb();const k=Math.max(W/1400,CH/1000)*(1.12+1.5*(1-ramp(trip,16.8,19.5)));c.save();c.globalAlpha=w;c.translate(W/2,CH/2);c.rotate(t*.008);c.scale(k,k);c.drawImage(web,-700,-500);c.restore()}
   hole();latent();
 }
 function frame(){ // where the whole scene ends up on the manuscript page
-  const wide=W>=1000,k=wide?.43:.5,x=wide?W*.51:W*.25,y=wide?H*.31:H*.325;return{k:1-(1-k)*page,x:x*page,y:y*page,w:W*(1-(1-k)*page),h:H*(1-(1-k)*page),wide};
+  const wide=W>=1000,k=wide?.43:.5,x=wide?W*.51:W*.25,y=wide?H*.31:H*.325;return{k:1-(1-k)*page,x:x*page,y:y*page,w:W*(1-(1-k)*page),h:H*(1-(1-k)*page)+(CH-H)*(1-page),wide};
 }
 function manuscript(F){
-  c.fillStyle='#fffdf6';c.fillRect(0,0,W,H);c.globalAlpha=page;c.fillStyle='#22313f';c.textBaseline='alphabetic';
+  c.fillStyle='#fffdf6';c.fillRect(0,0,W,CH);c.globalAlpha=page;c.fillStyle='#22313f';c.textBaseline='alphabetic';
   const serif='"Iowan Old Style","Times New Roman",serif';
   const bars=(x,y,w,n)=>{c.fillStyle='#c9cdd0';for(let i=0;i<n;i++)c.fillRect(x,y+i*17,w*(i===n-1?.58:1-((i*37)%7)/160),6)};
   if(F.wide){const x=Math.max(56,(W-1240)/2+56),w=W*.47-x;c.textAlign='left';c.font='700 19px '+serif;c.fillText('Abstract',x,H*.45);bars(x,H*.45+16,w,7);c.fillStyle='#22313f';c.fillText('1  Introduction',x,H*.45+176);bars(x,H*.45+192,w,Math.max(0,Math.floor((H-118-H*.45-192)/17)));bars(W*.51,H*.31+H*.43+58,W*.43,Math.max(0,Math.floor((H*.26-90)/17)))}
@@ -325,8 +326,8 @@ function orbit(){ // Earth's limb and a ringed planet
   const ring=(p,q)=>{c.strokeStyle='#e9c98f';c.lineWidth=8*k;c.beginPath();c.ellipse(0,0,66*k,17*k,0,p,q);c.stroke()};ring(Math.PI,TAU);disc(0,0,36*k,'#d98f5c');c.fillStyle='#c67a49';c.fillRect(-33*k,4*k,66*k,7*k);ring(0,Math.PI);c.restore();
 }
 function world(){
-  const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,P.top);g.addColorStop(1,P.low);c.fillStyle=g;c.fillRect(0,0,W,H);
-  if(space>0){c.globalAlpha=space;c.fillStyle='#070d24';c.fillRect(0,0,W,H);c.globalAlpha=1}
+  const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,P.top);g.addColorStop(1,P.low);c.fillStyle=g;c.fillRect(0,0,W,CH);
+  if(space>0){c.globalAlpha=space;c.fillStyle='#070d24';c.fillRect(0,0,W,CH);c.globalAlpha=1}
   const stars=Math.max(P.night,space);if(stars>0)for(let i=0;i<90;i++){c.globalAlpha=stars*(.45+.4*Math.sin(t*2+i));star(i)}
   c.globalAlpha=1;
   const sunk=1-ramp(trip,4.6,10),setting=P.u<1?P.u:0, y0=W>=1000?.2:.36,sy=P.u<1?H*(y0+(.62-y0)*setting):H*(.62-.44*P.night);
@@ -505,10 +506,21 @@ function step(now){
     draw();requestAnimationFrame(step)}
 }
 function start(){last=performance.now();requestAnimationFrame(step)}
+// Phone browsers change the viewport height whenever the address bar slides away. On touch screens the
+// scene is laid out once for the smallest viewport and painted down to the largest, so nothing moves.
+const touch=matchMedia('(hover: none) and (pointer: coarse)');
+function unit(h){const e=document.createElement('div');e.style.cssText='position:fixed;top:0;width:0;visibility:hidden;height:'+h;document.body.append(e);const v=e.offsetHeight;e.remove();return v}
+function measure(){
+  if(!touch.matches){W=innerWidth;H=CH=innerHeight;return true}
+  const w=document.documentElement.clientWidth,h=innerHeight;
+  if(w===W&&Math.abs(h-H)<170)return false; // only the address bar moved
+  W=w;H=Math.min(unit('100svh')||h,h);CH=Math.max(unit('100lvh'),h,w<h?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height));
+  cv.style.height=CH+'px';document.documentElement.style.setProperty('--vh',H/100+'px');return true;
+}
 function resize(){
-  const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);off.width=(W+2*M)*d;off.height=H*d;offCtx.setTransform(d,0,0,d,M*d,0);
+  const d=Math.min(devicePixelRatio||1,2);if(!measure())return false;cv.width=W*d;cv.height=CH*d;c.setTransform(d,0,0,d,0,0);off.width=(W+2*M)*d;off.height=H*d;offCtx.setTransform(d,0,0,d,M*d,0);
   const wide=W>=1000;S=wide?clamp(Math.min(W/1150,H/680),.75,1.45):clamp(Math.min(W/400,H/780),.6,1.25);
-  gy=H*(wide?.88:.9);px=wide?W*.74:W*.48;draw();
+  gy=H*(wide?.88:.9);px=wide?W*.74:W*.48;draw();return true;
 }
 const hint=document.querySelector('.hint');
 // The pelican mentions the sprint once per visit, and never again after someone has tried it
@@ -516,8 +528,9 @@ const tip=document.getElementById('tip');let sprinted=false;try{sprinted=localSt
 const hideTip=()=>tip.classList.remove('show');
 const told={};const once=(k,text,ms)=>{if(!told[k]){told[k]=1;say(text,ms)}}; // each nudge at most once per visit
 const learned=()=>{hideTip();if(!sprinted){sprinted=true;try{localStorage.setItem('sprinted','1')}catch(e){}}};
-function placeTip(){tip.style.right=(document.documentElement.clientWidth-px+16*S)+'px';tip.style.bottom=(H-gy+322*S)+'px'}
-let sayT=0;function say(text,ms){if(scrollY>H*.5)return;tip.textContent=text;const F=frame(),onPage=page>.5;tip.style.right=(document.documentElement.clientWidth-(onPage?F.x+F.w:px+120*S))+'px';tip.style.bottom=(onPage?H-F.y+8:H-gy+(alt>0?H*.1:0)+(alt>0?402:372)*S)+'px';tip.classList.add('show');clearTimeout(sayT);sayT=setTimeout(hideTip,ms)}
+function tipUp(v){if(touch.matches){tip.style.bottom='auto';tip.style.top=(H-v-tip.offsetHeight)+'px'}else tip.style.bottom=v+'px'}
+function placeTip(){tip.style.right=(document.documentElement.clientWidth-px+16*S)+'px';tipUp(H-gy+322*S)}
+let sayT=0;function say(text,ms){if(scrollY>H*.5)return;tip.textContent=text;const F=frame(),onPage=page>.5;tip.style.right=(document.documentElement.clientWidth-(onPage?F.x+F.w:px+120*S))+'px';tipUp(onPage?H-F.y+8:H-gy+(alt>0?H*.1:0)+(alt>0?402:372)*S);tip.classList.add('show');clearTimeout(sayT);sayT=setTimeout(hideTip,ms)}
 let idle=0;const tipClock=setInterval(()=>{if(sprinted||told.tap)return clearInterval(tipClock);if(paused||scrollY>40||document.hidden){idle=0;return}
   if(++idle===4){clearInterval(tipClock);placeTip();tip.classList.add('show');setTimeout(hideTip,6000)}},1000);
 function onScroll(){if(scrollY>40)hideTip();hint.classList.toggle('gone',scrollY>40||alt>.04||finT>=0);const m=document.documentElement.scrollHeight-H;scrollP=m>0?scrollY/m:0;boost=Math.max(boost,Math.min(700,boost+Math.abs(scrollY-lastY)*.9));lastY=scrollY;if(paused)draw()}
@@ -533,7 +546,7 @@ addEventListener('click',e=>{if(wasHeld||alt>0||!near(e)||paused||hop>0)return;v
 addEventListener('pointermove',e=>{document.body.style.cursor=!paused&&near(e)?'pointer':''});
 const btn=document.getElementById('toggle');const label=()=>btn.textContent=paused?'Play':'Pause';
 btn.onclick=()=>{paused=!paused;release();hideTip();label();if(!paused)start()};label();
-addEventListener('resize',()=>{resize();placeTip();onScroll()});addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{if(!resize())return;placeTip();onScroll()});addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- page motion ---------- */
 const name=document.getElementById('name');name.innerHTML=[...name.textContent].map((ch,i)=>ch===' '?' ':`<span aria-hidden="true" style="--i:${i}">${ch}</span>`).join('');
